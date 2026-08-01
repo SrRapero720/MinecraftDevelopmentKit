@@ -1,0 +1,1 @@
+See [README in SPANISH](https://github.com/SrRapero720/MinecraftDevelopmentKit/blob/1.20.1/README-ES_MX.md) or [README in ENGLISH](https://github.com/SrRapero720/MinecraftDevelopmentKit/blob/1.20.1/README-EN_US.md)
