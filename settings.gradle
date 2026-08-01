@@ -2,11 +2,20 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
-        maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
-        maven {url 'https://maven.minecraftforge.net/' }
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+    // PLUGIN VERSIONS LIVE IN gradle.properties; build.gradle APPLIES THEM VERSION-LESS
+    plugins {
+        id 'org.gradle.toolchains.foojay-resolver-convention' version foojayversion
+        id 'net.minecraftforge.gradle' version forgegradleversion
+        id 'net.minecraftforge.renamer' version renamerversion
+        id 'net.minecraftforge.jarjar' version jarjarversion
+        id 'me.modmuss50.mod-publish-plugin' version publishpluginversion
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention'
 }
+
+rootProject.name = modid

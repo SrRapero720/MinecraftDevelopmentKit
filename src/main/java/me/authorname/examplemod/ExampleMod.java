@@ -1,14 +1,14 @@
 package me.authorname.examplemod;
 
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.Marker;
@@ -32,7 +32,7 @@ public class ExampleMod {
     private void setup(final FMLCommonSetupEvent event) {
         // Some preinit code
         LOGGER.info(IT, "HELLO FROM PREINIT");
-        LOGGER.info(IT, "DIRT BLOCK >> {}", Blocks.DIRT.getRegistryName());
+        LOGGER.info(IT, "DIRT BLOCK >> {}", ForgeRegistries.BLOCKS.getKey(Blocks.DIRT));
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
@@ -47,9 +47,9 @@ public class ExampleMod {
     @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
     public static class RegistryEvents {
         @SubscribeEvent
-        public static void onBlocksRegistry(final RegistryEvent.Register<Block> blockRegistryEvent) {
+        public static void onBlocksRegistry(final RegisterEvent event) {
             // Register a new block here
-            LOGGER.info(IT, "HELLO from Register Block");
+            event.register(ForgeRegistries.Keys.BLOCKS, helper -> LOGGER.info(IT, "HELLO from Register Block"));
         }
     }
 }
