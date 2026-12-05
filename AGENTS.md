@@ -1,11 +1,3 @@
-# Codex — Working Guide (Minecraft Mod, Forge 1.20.1 MDK)
-
-> **Twin file.** This guide and its counterpart `CLAUDE.md` hold the SAME rules with the
-> same global focus. **Codex** follows this file; **Claude Code** follows `CLAUDE.md`.
-> Either agent may take any task. Keep both files in sync: a change to one must be mirrored
-> in the other. Sections are numbered identically in both so you can cross-reference
-> (e.g. "see §4.2 in your twin file").
-
 # 0. Identity & Cross-Agent Collaboration
 - Two agents can operate this repository: **Codex** (this file) and **Claude Code** (`CLAUDE.md`). They run under identical rules, so work can pass between them freely.
 - **Shared state lives in `MEMORIES.md`.** Read it at the start of every task and record decisions, ownership, and handoffs there. It is the single channel both agents share (see §1).
